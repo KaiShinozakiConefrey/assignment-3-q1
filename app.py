@@ -1,15 +1,18 @@
 from flask import Flask, render_template, request, redirect, url_for
 import psycopg2
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
 DB_CONFIG = {
-    "dbname": "airport_flask",
-    "user": "postgres",
-    "password": "214323",
-    "host": "localhost",
-    "port": 5432, # use sample .env file, don't expose password
+    "dbname": os.getenv("DB_NAME"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "host": os.getenv("DB_HOST", "localhost"),
+    "port": int(os.getenv("DB_PORT", 5432)),
 }
 
 SCHEMA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "flights.sql")
