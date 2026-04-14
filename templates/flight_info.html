@@ -1,0 +1,63 @@
+<style>
+    .centered {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: left;
+        
+        margin-bottom: 16px; 
+    }
+</style>
+
+<html>
+  <head>
+    <title>Starline Flights</title>
+  </head>
+  <body>
+    <h1>Starline Flights</h1>
+
+    <div class="centered">
+      <h2>Flight info for {{ data[0][0] }} to {{ data[0][3] }}</h2>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Flight Number</th>
+          <th>Departure Date</th>
+          <th>Origin Code</th>
+          <th>Destination Code</th>
+          <th>Departure Time</th>
+          <th>Duration</th>
+          <th>Aircraft Capacity</th>
+          <th>Available Seats</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data %}
+        <tr>
+          <td>{{ row[0] }}</td>
+          <td>{{ row[1] }}</td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td>{{ row[4] }}</td>
+          <td>{{ row[5] }}</td>
+          <td>{{ row[6] }}</td>
+          <td>{{ row[6] - row[7] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <form action="/search" method="get">
+        <input type="hidden" name="source_code" value="{{ data[0][2] }}">
+        <br>
+        <input type="hidden" name="destination_code" value="{{ data[0][3] }}">
+        <br>
+        <input type="hidden" name="departure_date_1" value="{{ departure_date_1 }}">
+        <input type="hidden" name="departure_date_2" value="{{ departure_date_2 }}">
+        <br>
+        <input type="submit" value="Return to Search">
+      </form>
+  </body>
+</html>

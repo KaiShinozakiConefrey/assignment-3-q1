@@ -1,0 +1,70 @@
+<style>
+    .centered {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: left;
+        
+        margin-bottom: 16px; 
+    }
+</style>
+
+<html>
+  <head>
+    <title>Starline Flights</title>
+  </head>
+  <body>
+    <h1>Starline Flights</h1>
+
+    <div class="centered">
+      <h2>Search for flights</h2>
+      <form action="/search" method="get">
+        <input type="text" name="source_code" placeholder="Source Airport Code">
+        <br>
+        <input type="text" name="destination_code" placeholder="Destination Airport Code">
+        <br>
+        <label for="departure_date_1">Departure Date: Between </label>
+        <input type="date" name="departure_date_1" id="departure_date_1">
+        <label for="departure_date_2"> and </label>
+        <input type="date" name="departure_date_2" id="departure_date_2">
+        <br>
+        <input type="submit" value="Search">
+      </form>
+    </div>
+
+    {% if searched %}
+    <table>
+      <thead>
+        <tr>
+          <th>Flight Number</th>
+          <th>Departure Date</th>
+          <th>Origin Code</th>
+          <th>Destination Code</th>
+          <th>Departure Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data %}
+        <tr>
+          <td>{{ row[0] }}</td>
+          <td>{{ row[1] }}</td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td>{{ row[4] }}</td>
+          <td>
+            <form action="/check" method="GET">
+                <input type="hidden" name="flight_number" value="{{ row[0] }}">
+                <input type="hidden" name="departure_date" value="{{ row[1] }}">
+                <input type="hidden" name="departure_date_1" value="{{ departure_date_1 }}">
+                <input type="hidden" name="departure_date_2" value="{{ departure_date_2 }}">
+                <input type="submit" value="Check Availability">
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </body>
+</html>
